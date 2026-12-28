@@ -6,6 +6,10 @@ UPDATE Language_en_US SET
 Text = '{1_SpyRank} {2_SpyName} was [COLOR_NEGATIVE_TEXT]killed[ENDCOLOR] while conducting their mission against {3_CivName}. It will take ' || (SELECT Value FROM Defines WHERE Name = 'BALANCE_SPY_RESPAWN_TIMER') || ' turns before a replacement spy is recruited for {1_SpyRank} {2_SpyName}.'
 WHERE Tag = 'TXT_KEY_NOTIFICATION_SPY_WAS_KILLED';
 
+UPDATE Language_en_US SET
+Text = '{1_SpyRank} {2_SpyName} was [COLOR_NEGATIVE_TEXT]identified and killed[ENDCOLOR] while conducting their mission! Diplomatic relations with {3_CivName} have worsened. It will take ' || (SELECT Value FROM Defines WHERE Name = 'BALANCE_SPY_RESPAWN_TIMER') || ' turns before a replacement spy is recruited for {1_SpyRank} {2_SpyName}.'
+WHERE Tag = 'TXT_KEY_NOTIFICATION_SPY_WAS_IDENTIFIED_AND_KILLED';
+
 UPDATE Language_en_US
 SET Text = '{1_SpyRank} {2_SpyName} killed!'
 WHERE Tag = 'TXT_KEY_NOTIFICATION_SPY_WAS_KILLED_S';
