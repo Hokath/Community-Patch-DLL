@@ -225,7 +225,6 @@ SET Text = '+2 Operational Range.'
 WHERE Tag = 'TXT_KEY_PROMOTION_AIR_RANGE_HELP';
 
 -- Siege (Air)
-
 UPDATE Language_en_US
 SET Text = 'Air Siege I'
 WHERE Tag = 'TXT_KEY_PROMOTION_AIR_SIEGE_1';
