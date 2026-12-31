@@ -28274,7 +28274,7 @@ void CvUnit::setPromotionActive(PromotionTypes eIndex, bool bNewValue)
 	changeCombatStrengthModifierPerMarriage(thisPromotion.GetMarriageMod() * iChange);
 	changeCombatStrengthModifierPerMarriageCap(thisPromotion.GetMarriageModCap() * iChange);
 	changeUpgradeDiscount(thisPromotion.GetUpgradeDiscount() * iChange);
-	setGlobalUpgrade(thisPromotion.IsGlobalUpgrade() ? iChange : 0);
+	changeGlobalUpgradeCount(thisPromotion.IsGlobalUpgrade() ? iChange : 0);
 	changeExperiencePercent(thisPromotion.GetExperiencePercent() * iChange);
 	changeCargoSpace(thisPromotion.GetCargoChange() * iChange);
 
