@@ -12448,7 +12448,8 @@ int CvDiplomacyAI::CountAggressiveMilitaryScore(PlayerTypes ePlayer, bool bHalve
 		// At war with someone? Because if this Unit is in the vicinity of another player he's already at war with, don't count this Unit as aggressive
 		if (bIsAtWarWithSomeone)
 		{
-			// Loop through all players...
+			// Loop through all players to see if we should score this unit
+    		bool bIgnoreUnit = false;
 			for (int iOtherPlayerLoop = 0; iOtherPlayerLoop < MAX_PLAYERS; iOtherPlayerLoop++)
 			{
 				PlayerTypes eLoopOtherPlayer = (PlayerTypes) iOtherPlayerLoop;
@@ -12462,9 +12463,14 @@ int CvDiplomacyAI::CountAggressiveMilitaryScore(PlayerTypes ePlayer, bool bHalve
 
 					// Is the unit close to the other player?
 					if (!bAlly && pUnitPlot->IsCloseToCity(eLoopOtherPlayer))
-						continue;
+					{
+						bIgnoreUnit = true;
+						break;
+					}
 				}
 			}
+			if (bIgnoreUnit)
+				continue;
 		}
 
 		// If the Unit is in the other team's territory, halve its "aggression value", since he may just be defending himself
