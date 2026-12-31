@@ -11125,8 +11125,9 @@ void CvDiplomacyAI::DoUpdatePlayerStrengthEstimates()
 	PlayerTypes eOurPlayer = GetID();
 	TeamTypes eOurTeam = GetTeam();
 	vector<PlayerTypes> vOurTeam = GET_TEAM(eOurTeam).getPlayers();
-	vector<PlayerTypes> vValidPlayers;
 
+	// first populate a vector of other players this person has met and are alive
+	vector<PlayerTypes> vValidPlayers;
 	for (int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
 	{
 		PlayerTypes ePlayer = (PlayerTypes) iPlayerLoop;
@@ -11134,7 +11135,16 @@ void CvDiplomacyAI::DoUpdatePlayerStrengthEstimates()
 			continue;
 
 		vValidPlayers.push_back(ePlayer);
+	}
 
+	// now calculate positive and negative contributions from all those valid players,
+	// including looping over their diplomatic relations with other valid players
+	for (int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
+	{
+		PlayerTypes ePlayer = (PlayerTypes) iPlayerLoop;
+		if (ePlayer == GetID() || !GET_PLAYER(ePlayer).isAlive() || !IsHasMet(ePlayer, true))
+			continue;
+		
 		// First we update economic strength, that's easy
 		int iTheirEconomicStrength = GET_PLAYER(ePlayer).getNumCities() > 0 ? max(GET_PLAYER(ePlayer).GetEconomicMight(), 1) : 1;
 		int iEconomicRatio = iTheirEconomicStrength * /*100*/ GD_INT_GET(ECONOMIC_STRENGTH_RATIO_MULTIPLIER) / iEconomicStrength;
