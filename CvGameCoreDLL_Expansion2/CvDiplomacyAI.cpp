@@ -7956,7 +7956,7 @@ void CvDiplomacyAI::SetProposalSupportDelta(PlayerTypes ePlayer, int iValue)
 	int iCurrentValue = GetProposalSupportDelta(ePlayer);
 
 	// The easy cases
-	if (iCurrentValue == 0 || IsTeammate(ePlayer))
+	if (iSetValue == 0 || iCurrentValue == 0 || IsTeammate(ePlayer))
 	{
 		m_aiProposalSupportDelta[ePlayer] = iSetValue;
 	}
