@@ -1787,7 +1787,7 @@ public:
 	void changeUpgradeDiscount(int iChange);
 
 	bool isGlobalUpgrade() const;
-	void setGlobalUpgrade(bool bNewValue);
+	void changeGlobalUpgradeCount(int iChange);
 
 	int getExperiencePercent() const;
 	void changeExperiencePercent(int iChange);
