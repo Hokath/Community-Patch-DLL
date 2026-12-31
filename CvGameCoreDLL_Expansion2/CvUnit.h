@@ -2603,7 +2603,7 @@ protected:
 	int m_iWorkRateMod;
 	int m_iDamageReductionCityAssault;
 	int m_iGoodyHutYieldBonus;
-	bool m_bGlobalUpgrade;
+	int m_iGlobalUpgradeCount;
 	int m_iReligiousPressureModifier;
 	int m_iNumExoticGoods;
 	bool m_bPromotionReady;
