@@ -266,7 +266,7 @@ CvUnit::CvUnit() :
 	, m_iExtraRoughFromPercent()
 	, m_iPillageChange()
 	, m_iUpgradeDiscount()
-	, m_bGlobalUpgrade()
+	, m_iGlobalUpgradeCount()
 	, m_iExperiencePercent()
 	, m_iDropRange()
 	, m_iAirSweepCapableCount()
