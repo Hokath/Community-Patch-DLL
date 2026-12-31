@@ -12110,20 +12110,20 @@ void CvDiplomacyAI::DoUpdateEasyTargets()
 
 			// If we're at a stalemate or defensive in a war against any other players, they can't be an easy target
 			bool bValueSet = false;
-			for (int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
+			for (int iOtherPlayerLoop = 0; iOtherPlayerLoop < MAX_CIV_PLAYERS; iOtherPlayerLoop++)
 			{
-				PlayerTypes eLoopPlayer = (PlayerTypes) iPlayerLoop;
+				PlayerTypes eLoopPlayer = (PlayerTypes) iOtherPlayerLoop;
 
 				// Don't look at the guy we're already thinking about
 				if (IsPlayerValid(eLoopPlayer) && ePlayer != eLoopPlayer && IsAtWar(eLoopPlayer))
 				{
 					// Ignore phony wars
-					if (IsPhonyWar(ePlayer))
+					if (IsPhonyWar(eLoopPlayer))
 					{
 						continue;
 					}
 
-					if (GET_PLAYER(ePlayer).isMinorCiv()) // caution requirement is lower for City-States
+					if (GET_PLAYER(eLoopPlayer).isMinorCiv()) // caution requirement is lower for City-States
 					{
 						if (GetWarState(eLoopPlayer) <= WAR_STATE_TROUBLED)
 						{
@@ -12175,7 +12175,7 @@ void CvDiplomacyAI::DoUpdateEasyTargets()
 			bool bSkillRatingBoost = false;
 			if (GetPlayer()->GetMilitaryRating() > GC.getGame().GetStartingMilitaryRating() && GetPlayer()->GetMilitaryRating() > GET_PLAYER(ePlayer).GetMilitaryRating())
 			{
-				if (GetPlayer()->GetMilitaryRating() * 2 > GET_PLAYER(ePlayer).GetMilitaryRating())
+				if (GetPlayer()->GetMilitaryRating() > GET_PLAYER(ePlayer).GetMilitaryRating() * 2)
 					bSkillRatingBoost = true;
 
 				if (GET_PLAYER(ePlayer).GetMilitaryRating() < GC.getGame().GetStartingMilitaryRating())
@@ -12183,7 +12183,7 @@ void CvDiplomacyAI::DoUpdateEasyTargets()
 			}
 			else if (GET_PLAYER(ePlayer).GetMilitaryRating() > GC.getGame().GetStartingMilitaryRating() && GET_PLAYER(ePlayer).GetMilitaryRating() > GetPlayer()->GetMilitaryRating())
 			{
-				if (GET_PLAYER(ePlayer).GetMilitaryRating() * 2 > GetPlayer()->GetMilitaryRating())
+				if (GET_PLAYER(ePlayer).GetMilitaryRating() > GetPlayer()->GetMilitaryRating() * 2)
 					bSkillRatingPenalty = true;
 
 				if (GetPlayer()->GetMilitaryRating() < GC.getGame().GetStartingMilitaryRating())
