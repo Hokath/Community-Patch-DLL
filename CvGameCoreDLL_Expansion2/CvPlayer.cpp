@@ -22401,7 +22401,7 @@ int CvPlayer::GetProjectProductionModifier(ProjectTypes eProject) const
 {
 	VALIDATE_OBJECT();
 	PRECONDITION(eProject >= 0, "eIndex expected to be >= 0");
-	PRECONDITION(eProject < GC.getNumUnitClassInfos(), "eProject expected to be < GC.getNumProjectInfos()");
+	PRECONDITION(eProject < GC.getNumProjectInfos(), "eProject expected to be < GC.getNumProjectInfos()");
 	return m_paiProjectProductionModifiers[eProject];
 }
 
