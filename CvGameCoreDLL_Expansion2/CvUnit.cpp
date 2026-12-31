@@ -25308,14 +25308,14 @@ void CvUnit::changeUpgradeDiscount(int iChange)
 bool CvUnit::isGlobalUpgrade() const
 {
 	VALIDATE_OBJECT();
-	return m_bGlobalUpgrade;
+	return m_iGlobalUpgradeCount > 0;
 }
 
 //	--------------------------------------------------------------------------------
-void CvUnit::setGlobalUpgrade(bool bNewValue)
+void CvUnit::changeGlobalUpgradeCount(int iChange)
 {
 	VALIDATE_OBJECT();
-	m_bGlobalUpgrade = bNewValue;
+	m_iGlobalUpgradeCount += iChange;
 }
 
 //	--------------------------------------------------------------------------------
