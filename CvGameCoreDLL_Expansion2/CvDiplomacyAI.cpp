@@ -42605,7 +42605,7 @@ int CvDiplomacyAI::GetCoopWarDesireScore(PlayerTypes eAllyPlayer, PlayerTypes eT
 
 		// Have they helped us in war before?
 		iScore += GetCoopWarAgreementScore(eAllyPlayer) * 3;
-		iScore += GetCommonFoeScore(eAllyPlayer) / /*-4*/ max(GD_INT_GET(OPINION_WEIGHT_COMMON_FOE_MAX) / 25, 1);
+		iScore += GetCommonFoeScore(eAllyPlayer) / /*-4*/ min(GD_INT_GET(OPINION_WEIGHT_COMMON_FOE_MAX) / 25, -1);
 	}
 
 	// Are we in danger of getting conquered by the target?
@@ -42632,7 +42632,7 @@ int CvDiplomacyAI::GetCoopWarDesireScore(PlayerTypes eAllyPlayer, PlayerTypes eT
 		if (iDangerMod > 0)
 		{
 			iDangerMod += GetCoopWarAgreementScore(eAllyPlayer);
-			iDangerMod += GetCommonFoeScore(eAllyPlayer) / /*-20*/ max(GD_INT_GET(OPINION_WEIGHT_COMMON_FOE_MAX) / 5, 1);
+			iDangerMod += GetCommonFoeScore(eAllyPlayer) / /*-20*/ min(GD_INT_GET(OPINION_WEIGHT_COMMON_FOE_MAX) / 5, -1);
 		}
 
 		// Dangerous player is a neighbor, other player is at least close
