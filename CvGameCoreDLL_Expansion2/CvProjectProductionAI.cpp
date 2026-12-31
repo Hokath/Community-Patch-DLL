@@ -278,7 +278,7 @@ int CvProjectProductionAI::CheckProjectBuildSanity(ProjectTypes eProject, int iF
 
 	if (pkProjectInfo->GetMaxAirUnitsChange() > 0)
 	{
-		int iBorderFactor = m_pCity->isBorderCity() ? 1 : 5;
+		int iBorderFactor = m_pCity->isBorderCity() ? 5 : 1;
 		iTempWeight += iBorderFactor * 20 * pkProjectInfo->GetMaxAirUnitsChange();
 	}
 
