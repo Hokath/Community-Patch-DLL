@@ -10882,7 +10882,7 @@ bool CvUnit::foundCity()
 
 	if(IsGreatPerson())
 	{
-		pPlayer->DoGreatPersonExpended(getUnitType(), this);
+		kPlayer.DoGreatPersonExpended(getUnitType(), this);
 	}
 	
 	kill(true);
