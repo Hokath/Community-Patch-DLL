@@ -7622,7 +7622,7 @@ void CvDiplomacyAI::ChangeNumTimesTheyPlottedAgainstUs(PlayerTypes ePlayer, int 
 {
 	SetNumTimesTheyPlottedAgainstUs(ePlayer, GetNumTimesTheyPlottedAgainstUs(ePlayer) + iChange);
 	
-	if (iChange > 0 && GetRecentAssistValue(ePlayer) < 0)
+	if (iChange > 0 && GetRecentAssistValue(ePlayer) > 0)
 	{
 		SetRecentAssistValue(ePlayer, 0);
 	}
@@ -22292,7 +22292,7 @@ void CvDiplomacyAI::DoUpdatePlanningExchanges()
 				continue;
 			}
 			// Being nasty to us
-			if (GetNumTimesTheyPlottedAgainstUs(*it) > 0 || GetNumTimesPerformedCoupAgainstUs(*it) > 0 || GetCoopWarAgreementScore(*it) < -1 || GetRecentAssistValue(*it) > 75 || GetNumTimesCultureBombed(*it) > 0)
+			if (GetNumTimesTheyPlottedAgainstUs(*it) > 0 || GetNumTimesPerformedCoupAgainstUs(*it) > 0 || GetCoopWarAgreementScore(*it) < -1 || GetRecentAssistValue(*it) < -75 || GetNumTimesCultureBombed(*it) > 0)
 			{
 				continue;
 			}
@@ -33105,7 +33105,7 @@ void CvDiplomacyAI::DoPlayerDeclaredWarOnSomeone(PlayerTypes ePlayer, TeamTypes 
 				// Clear positive diplomatic values
 				SetCommonFoeValue(ePlayer, 0);
 				SetVassalProtectValue(ePlayer, 0);
-				if (GetRecentAssistValue(ePlayer) < 0)
+				if (GetRecentAssistValue(ePlayer) > 0)
 					SetRecentAssistValue(ePlayer, 0);
 			}
 		}
@@ -57955,7 +57955,7 @@ void CvDiplomacyAI::DoWeMadeVassalageWithSomeone(TeamTypes eMasterTeam, bool bVo
 			{
 				SetMinorCivDisputeLevel(eOtherTeamPlayer, DISPUTE_LEVEL_NONE);
 				
-				if (GetRecentAssistValue(eOtherTeamPlayer) > 0)
+				if (GetRecentAssistValue(eOtherTeamPlayer) < 0)
 				{
 					SetRecentAssistValue(eOtherTeamPlayer, 0);
 				}
