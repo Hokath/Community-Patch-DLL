@@ -18123,7 +18123,7 @@ void CvDiplomacyAI::SelectBestApproachTowardsMajorCiv(PlayerTypes ePlayer, bool 
 				else if (IsTeammate(eLoopPlayer) || IsDoFAccepted(eLoopPlayer) || IsHasDefensivePact(eLoopPlayer))
 				{
 					// At war with a friend of ours
-					if (!bIgnore && GET_TEAM(eTeam).isAtWar(GET_PLAYER(ePlayer).getTeam()))
+					if (!bIgnore && GET_TEAM(eTeam).isAtWar(GET_PLAYER(eLoopPlayer).getTeam()))
 					{
 						iEnemiesWithFriendWarPenalty += vApproachBias[CIV_APPROACH_WAR];
 						iEnemiesWithFriendHostilePenalty += vApproachBias[CIV_APPROACH_HOSTILE];
