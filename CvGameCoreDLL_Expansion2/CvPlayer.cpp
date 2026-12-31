@@ -10526,6 +10526,7 @@ void CvPlayer::doTurnPostDiplomacy()
 	{
 		if (!isHuman(ISHUMAN_AI_POLICY_CHOICE))
 		{
+			GetPlayerPolicies()->DoMasterIdeology(); // (for AI only, this includes logic for swapping due to ideological pressure)
 			AI_ChoosePolicy();
 		}
 		else
@@ -10544,9 +10545,12 @@ void CvPlayer::doTurnPostDiplomacy()
 				// if a vassal, this forces the master's ideology
 				ChooseIdeology();
 			}
+			else
+			{
+				// check if human will swap ideology
+				GetPlayerPolicies()->DoMasterIdeology();
+			}
 		}
-		// check if human or AI will swap ideology (for AI only, this includes logic for swapping due to ideological pressure)
-		GetPlayerPolicies()->DoMasterIdeology();
 	}
 
 	// Science
