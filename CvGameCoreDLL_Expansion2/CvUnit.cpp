@@ -1409,7 +1409,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iExtraRoughFromPercent = 0;
 	m_iPillageChange = 0;
 	m_iUpgradeDiscount = 0;
-	m_bGlobalUpgrade = false;
+	m_iGlobalUpgradeCount = 0;
 	m_iExperiencePercent = 0;
 	m_iDropRange = 0;
 	m_iAirSweepCapableCount = 0;
