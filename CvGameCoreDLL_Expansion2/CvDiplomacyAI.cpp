@@ -45920,13 +45920,13 @@ void CvDiplomacyAI::TestOpinionModifiers()
 		checkAndUpdatePromise(this, ePlayer, iTurn,
 			&CvDiplomacyAI::IgnoredNoDiggingPromise,
 			&CvDiplomacyAI::GetNoDiggingPromiseTurn,
-			&CvDiplomacyAI::SetNoConvertPromiseState,
+			&CvDiplomacyAI::SetNoDiggingPromiseState,
 			/*30*/ GD_INT_GET(DIGGING_PROMISE_IGNORED_TURNS_UNTIL_FORGIVEN));
 
 		checkAndUpdatePromise(this, ePlayer, iTurn,
 			&CvDiplomacyAI::BrokeNoDiggingPromise,
 			&CvDiplomacyAI::GetNoDiggingPromiseTurn,
-			&CvDiplomacyAI::SetNoConvertPromiseState,
+			&CvDiplomacyAI::SetNoDiggingPromiseState,
 			/*50*/ GD_INT_GET(DIGGING_PROMISE_BROKEN_TURNS_UNTIL_FORGIVEN));
 
 		// Coop War Promise
