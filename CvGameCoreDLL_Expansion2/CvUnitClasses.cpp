@@ -1113,7 +1113,7 @@ int CvUnitEntry::GetPolicyType() const
 	return m_iPolicyType;
 }
 
-/// Civiliztion required for this unit
+/// Civilization required for this unit
 int CvUnitEntry::GetCivType() const
 {
 	return m_iCivType;
