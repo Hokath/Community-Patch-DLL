@@ -20336,7 +20336,7 @@ void CvDiplomacyAI::SelectBestApproachTowardsMajorCiv(PlayerTypes ePlayer, bool 
 					}
 					else if (iFlavorMod < 0)
 					{
-						iReduction *= 100 + iFlavorMod;
+						iReduction *= 100 - iFlavorMod;
 						iReduction /= 100;
 					}
 
