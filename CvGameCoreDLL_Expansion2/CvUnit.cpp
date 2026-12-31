@@ -28770,7 +28770,7 @@ void CvUnit::Serialize(Unit& unit, Visitor& visitor)
 	visitor(unit.m_iExtraRoughFromPercent);
 	visitor(unit.m_iPillageChange);
 	visitor(unit.m_iUpgradeDiscount);
-	visitor(unit.m_bGlobalUpgrade);
+	visitor(unit.m_iGlobalUpgradeCount);
 	visitor(unit.m_iExperiencePercent);
 	visitor(unit.m_iDropRange);
 	visitor(unit.m_iAirSweepCapableCount);
