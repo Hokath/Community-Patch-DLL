@@ -10523,7 +10523,7 @@ void CvDiplomacyAI::DoUpdateVictoryBlockLevels()
 
             if (eConquestGrandStrategy == eTheirGrandStrategy)
 			{
-				if (GetWarmongerThreat(eLoopPlayer) < THREAT_SEVERE && GetPlayerNumMajorsConquered(eLoopPlayer) >= GC.getGame().GetNumMajorCivsEver() / 3)
+				if (GetWarmongerThreat(eLoopPlayer) < THREAT_SEVERE && GetPlayerNumMajorsConquered(eLoopPlayer) < GC.getGame().GetNumMajorCivsEver() / 3)
 				{
 					SetVictoryBlockLevel(eLoopPlayer, BLOCK_LEVEL_NONE);
 					continue;
@@ -10552,7 +10552,7 @@ void CvDiplomacyAI::DoUpdateVictoryBlockLevels()
 
 			if (eCultureGrandStrategy == eTheirGrandStrategy)
 			{
-				if (!IsWonderSpammer(eLoopPlayer) && GetPolicyBlockLevel(eLoopPlayer) < BLOCK_LEVEL_STRONG && GET_PLAYER(eLoopPlayer).GetCulture()->GetNumCivsInfluentialOn() > 1)
+				if (!IsWonderSpammer(eLoopPlayer) && GetPolicyBlockLevel(eLoopPlayer) < BLOCK_LEVEL_STRONG && GET_PLAYER(eLoopPlayer).GetCulture()->GetNumCivsInfluentialOn() <= 1)
 				{
 					SetVictoryBlockLevel(eLoopPlayer, BLOCK_LEVEL_NONE);
 					continue;
