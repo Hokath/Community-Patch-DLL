@@ -8040,7 +8040,7 @@ void CvDiplomacyAI::SetProposalSupportDelta(PlayerTypes ePlayer, int iValue)
 		}
 		else
 		{
-			int iNewAwardPercentage = (iOpinionWeight * 100) / max(1, iDifference);
+			int iNewAwardPercentage = (iOpinionWeight * 100) / max(1, abs(iDifference));
 			iNewCurrentValue = iNewAwardPercentage / max(1, /*2*/ GD_INT_GET(OPINION_WEIGHT_PER_VOTE_PERCENT));
 		}
 
